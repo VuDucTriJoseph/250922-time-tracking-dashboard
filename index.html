@@ -5,31 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
   <title>Frontend Mentor | Time tracking dashboard</title>
-
+<link rel="stylesheet" href="./style.css">
   <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   <style>
     .attribution { font-size: 11px; text-align: center; }
     .attribution a { color: hsl(228, 45%, 44%); }
   </style>
+  <!-- <script defer src="./main.js"></script> -->
 </head>
 <body>
+  <div>
+    
+    <img src="./images/image-jeremy.png" alt="image-jeremy">
+    <p>
+      Report for
+    </p>
+    <h1>
+      Jeremy Robson
+    </h1>
+    <a href="#">
+      Daily
+    </a>
+    <a href="#">
+      Weekly
+    </a>
+    <a href="#">
+      Monthly
+    </a>
+  </div>
+<div class="task">
+  <img id="iconTask" src="" alt="task-icon">
+  <p id="title">
+    Work
+  </p>
+  <svg width="21" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="#BBC0FF" fill-rule="evenodd"/></svg>
+  <p id="current">
+    <span>5</span>hrs <!-- daily -->
+  </p>
+  <p id="previous">
+    
+    Previous <span>timeFrames</title></span> - <span>7</span>hrs <!-- daily -->
+  </p>
 
-  Report for
-  Jeremy Robson
-
-  Daily
-  Weekly
-  Monthly
-
-  Work
-  5hrs <!-- daily -->
-  Previous - 7hrs <!-- daily -->
-  32hrs <!-- weekly -->
-  Previous - 36hrs <!-- weekly -->
-  103hrs <!-- monthly -->
-  Previous - 128hrs <!-- monthly -->
+</div>
 
   Play
   1hr <!-- daily -->
@@ -76,5 +98,6 @@
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
     Coded by <a href="#">Your Name Here</a>.
   </div>
+  <script src="./main.js"></script>
 </body>
 </html>
