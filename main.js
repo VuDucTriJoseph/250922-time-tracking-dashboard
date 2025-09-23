@@ -4,15 +4,31 @@ const iconLink = "./images/icon-#.svg";
 
 const cards = document.getElementById("cards");
 const color = ["orange","blue","pink","green","purple","yellow"];
+const timeFr = document.getElementById("timeChose");
+let fetchedData = null;
 
 function changeSRCIcon(word){
     const imgSoure = iconLink.replace("#",word.toLowerCase().replace(" ","-"));
     // console.log(imgSoure);
     return imgSoure;
-}
+};
 // icon.src = changeSRCIcon("Play");
 // console.log(icon);
+async function getData() {
+    try {
+      const response = await fetch("/data.json");
+      const data = await response.json();
 
+      // gán vào biến ngoài
+      createCards(data);
+      
+      fetchedData = data;
+      // console.log("Đã lưu vào biến:", fetchedData);
+    } catch (error) {
+      console.error("Có lỗi:", error);
+    }
+  };
+  
 function createCard(card,i = 0, time = "weekly"){
     const classColor = color[i%color.length];
     const htmlcard =`
@@ -36,15 +52,18 @@ function createCard(card,i = 0, time = "weekly"){
     return htmlcard;
 };
 
-
-
-fetch('/data.json').then((response) => {  
-  if(!response.ok) return console.log('Oops! Something went wrong.');
-  
-  return response.json();
-}).then((data) => {
-  console.log(data);
+function createCards(data,timeframes){
+  // console.log(data);
   data.map((card,index)=>{
-      cards.innerHTML += createCard(card,index);
+    cards.innerHTML += createCard(card,index,timeframes);
   });
-});
+}
+
+getData();
+
+timeFr.addEventListener('click',e=>{
+  const timeframes = e.target.innerText.toLowerCase()
+  // console.log(e.target.innerText);
+  cards.innerHTML = '';
+  createCards(fetchedData,timeframes);
+})
