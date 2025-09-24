@@ -38,12 +38,13 @@ function createCard(card,i = 0, time = "weekly"){
       <p id="title">
         ${card.title}
       </p>
-      <svg width="21" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="#BBC0FF" fill-rule="evenodd"/></svg>
+      <div class="ic">
+      <svg width="21" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="#BBC0FF" fill-rule="evenodd"/></svg></div>
       <p id="current">
         <span>${card.timeframes[time].current}</span>hrs 
       </p>
       <p id="previous">
-        Last <span>${time}</title></span> - <span>${card.timeframes[time].previous}</span>hrs 
+        Last <span>${time.slice(0,-2)}</title></span> - <span>${card.timeframes[time].previous}</span>hrs 
       </p>
     </div>
   </div>
@@ -61,7 +62,7 @@ function createCards(data,timeframes){
 
 getData();
 
-timeFr.addEventListener('click',e=>{
+timeFr.addEventListener('click', e =>{
   const timeframes = e.target.innerText.toLowerCase()
   // console.log(e.target.innerText);
   cards.innerHTML = '';
