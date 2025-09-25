@@ -5,6 +5,7 @@ const iconLink = "./images/icon-#.svg";
 const cards = document.getElementById("cards");
 const color = ["orange","blue","pink","green","purple","yellow"];
 const timeFr = document.getElementById("timeChose");
+// console.log(timeFr);
 let fetchedData = null;
 
 function changeSRCIcon(word){
@@ -44,7 +45,7 @@ function createCard(card,i = 0, time = "weekly"){
         <span>${card.timeframes[time].current}</span>hrs 
       </p>
       <p id="previous">
-        Last <span>${time.slice(0,-2)}</title></span> - <span>${card.timeframes[time].previous}</span>hrs 
+        Last <span>${time.slice(0,-2).replace("i","y")}</title></span> - <span>${card.timeframes[time].previous}</span>hrs 
       </p>
     </div>
   </div>
@@ -63,8 +64,15 @@ function createCards(data,timeframes){
 getData();
 
 timeFr.addEventListener('click', e =>{
+  if (e.target.tagName === "P"){
+  // 1. change card time
   const timeframes = e.target.innerText.toLowerCase()
   // console.log(e.target.innerText);
   cards.innerHTML = '';
   createCards(fetchedData,timeframes);
+  
+  // 2. add and remove class "hi"
+  timeFr.querySelector(".hi")?.classList.remove("hi");
+  e.target.classList.add("hi")
+}
 })
